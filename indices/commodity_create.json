@@ -1,5 +1,17 @@
 {
-    "settings": { "number_of_shards": 1, "number_of_replicas": 1 },
+    "settings": {
+        "number_of_shards": 1, 
+        "number_of_replicas": 1,
+        "analysis": {
+              "analyzer": {
+                  "ik_case_sensitive": {
+                      "type": "custom",
+                      "tokenizer": "ik_smart",
+                      "filter": []
+                  }
+            }
+        }
+    },
     "mappings": {
         "properties": {
             "name":{

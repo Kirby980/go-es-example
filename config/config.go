@@ -4,7 +4,10 @@ import (
 	"crypto/tls"
 	"log"
 	"net/http"
+	"time"
 
+	"github.com/Kirby980/go-es/client"
+	"github.com/Kirby980/go-es/config"
 	"github.com/elastic/go-elasticsearch/v9"
 )
 
@@ -33,4 +36,17 @@ func NewESClient() (*elasticsearch.Client, error) {
 
 	log.Println("✅ Connected to Elasticsearch")
 	return client, nil
+}
+
+var ES = NewGOESClient()
+
+func NewGOESClient() *client.Client {
+	esClient, err := client.New(config.WithAddresses("https://localhost:9200"),
+		config.WithAuth("elastic", "123456"),
+		config.WithTransport(true),
+		config.WithTimeout(10*time.Second))
+	if err != nil {
+		panic("连接错误")
+	}
+	return esClient
 }

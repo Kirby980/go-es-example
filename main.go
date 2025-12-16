@@ -3,9 +3,8 @@ package main
 import (
 	"flag"
 	"fmt"
-	"test/es/config"
-	index "test/es/index"
-	indices "test/es/indices"
+	"go-es-example/config"
+	goes "go-es-example/index/go-es"
 )
 
 func main() {
@@ -14,7 +13,7 @@ func main() {
 	filePath := flag.String("file", "", "json 文件路径或者索引名称")
 	docID := flag.String("docID", "", "docID信息")
 	flag.Parse()
-	es, err := config.NewESClient()
+	_, err := config.NewESClient()
 	if err != nil {
 		panic(err)
 	}
@@ -23,28 +22,37 @@ func main() {
 	case "doc":
 		switch *operate {
 		case "bulk":
-			index.BulkDoc(es, *filePath)
+			//index.BulkDoc(es, *filePath)
+			goes.BulkDoc()
 		case "create":
-			index.CreateDoc(es, *filePath, *docID)
+			//index.CreateDoc(es, *filePath, *docID)
+			goes.CreateDoc()
 		case "get":
-			index.QueryDoc(es, *filePath)
+			//index.QueryDoc(es, *filePath)
+			goes.QueryDoc()
 		case "update":
-			index.UpdateDoc(es, *filePath, *docID)
+			//index.UpdateDoc(es, *filePath, *docID)
+			goes.UpdateDoc()
 		case "delete":
-			index.DeleteDoc(es, *filePath, *docID)
+			//index.DeleteDoc(es, *filePath, *docID)
+			goes.DeleteDoc()
 		default:
 			panic("无效的操作类型")
 		}
 	case "index":
 		switch *operate {
 		case "create":
-			indices.CreateIndices(es, *filePath)
+			//indices.CreateIndices(es, *filePath)
+			goes.CreateIndices()
 		case "get":
-			indices.QueryIndices(es, *filePath)
+			//indices.QueryIndices(es, *filePath)
+			goes.QueryIndices()
 		case "delete":
-			indices.DeleteIndices(es, *filePath)
+			goes.DeleteIndices()
+			//indices.DeleteIndices(es, *filePath)
 		case "update":
-			indices.UpdateIndices(es, *filePath)
+			//indices.UpdateIndices(es, *filePath)
+			goes.UpdateIndices()
 		default:
 			panic("无效的操作类型")
 		}
